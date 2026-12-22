@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bengaluru Engineering & Construction | Civil, MEP & Interior Fit-Out</title>
+    <title>ADK Engineering | Civil, MEP & Interior Fit-Out in Bengaluru</title>
     <style>
         /* Ultra-fast Minimalist CSS */
         :root {
@@ -24,6 +24,12 @@
             color: var(--text);
             background-color: #ffffff;
         }
+        .icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
         /* Top Speed Slogan Banner */
         .speed-banner {
             background-color: var(--accent);
@@ -37,6 +43,10 @@
             top: 0;
             z-index: 100;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
         }
         /* Navigation Header */
         header {
@@ -50,7 +60,7 @@
             gap: 15px;
         }
         .logo {
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             font-weight: 800;
             letter-spacing: 0.5px;
         }
@@ -102,23 +112,23 @@
             gap: 15px;
             flex-wrap: wrap;
         }
-        .btn-primary {
-            background-color: var(--accent);
-            color: #ffffff;
+        .btn-primary, .btn-whatsapp {
             padding: 13px 28px;
             text-decoration: none;
             font-weight: 700;
             border-radius: 5px;
             font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
         }
         .btn-whatsapp {
             background-color: var(--whatsapp);
             color: #0f172a;
-            padding: 13px 28px;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 5px;
-            font-size: 1.05rem;
         }
         /* Common Container */
         .container {
@@ -175,7 +185,7 @@
         .card li {
             margin-bottom: 8px;
         }
-        /* Core Advantage Section (Grassroots Leadership & Handpicked Team) */
+        /* Core Advantage Section */
         .about-section {
             background-color: var(--light);
         }
@@ -203,7 +213,7 @@
             text-align: center;
         }
         .footer-info {
-            max-width: 900px;
+            max-width: 950px;
             margin: 0 auto 25px;
             display: flex;
             justify-content: space-around;
@@ -220,7 +230,7 @@
             color: var(--accent);
             text-decoration: none;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
         }
         .footer-item a.wa-link {
             color: var(--whatsapp);
@@ -230,7 +240,7 @@
             padding-top: 20px;
             font-size: 0.9rem;
         }
-        /* Floating WhatsApp Button (Bottom Right) */
+        /* Floating WhatsApp Button */
         .float-wa {
             position: fixed;
             bottom: 22px;
@@ -252,17 +262,24 @@
 </head>
 <body>
 
-    <!-- Prominent Top Speed Banner -->
+    <!-- Top Speed Banner -->
     <div class="speed-banner">
-        ⚡ Our Service Efficiency Is Just Like Our Website Speed — Instant Response, Zero Delay!
+        <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h7v8l10-12h-7z"/></svg>
+        <span>Our Service Efficiency Is Just Like Our Website Speed — Instant Response, Zero Delay!</span>
     </div>
 
     <!-- Navigation Header -->
     <header>
-        <div class="logo">BENGALURU CONSTRUCTION</div>
+        <div class="logo">ADK ENGINEERING</div>
         <div class="header-actions">
-            <a href="tel:+919946471616" class="btn-header btn-call-sm">📞 Call: 9946471616</a>
-            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-header btn-wa-sm">💬 WhatsApp</a>
+            <a href="tel:+919946471616" class="btn-header btn-call-sm">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                Call: 9946471616
+            </a>
+            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-header btn-wa-sm">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+                WhatsApp
+            </a>
         </div>
     </header>
 
@@ -271,29 +288,4 @@
         <h1>Hands-On Construction Experts in Bengaluru</h1>
         <p>From heavy steel structures and civil works to MEP installations and interior fit-outs, we deliver high-standard projects backed by real frontline experience.</p>
         <div class="hero-btns">
-            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-whatsapp">💬 Chat on WhatsApp</a>
-            <a href="tel:+919946471616" class="btn-primary">📞 Call Now: 9946471616</a>
-        </div>
-    </section>
-
-    <!-- Three Core Business Divisions -->
-    <section class="container">
-        <h2 class="section-title">Our Core Services</h2>
-        <div class="services-grid">
-            
-            <!-- Division 1 -->
-            <div class="card">
-                <img src="https://unsplash.com" alt="Building Construction Steel Structure and Civil Works" loading="lazy">
-                <div class="card-content">
-                    <h3>1. Building Construction (Steel & Civil)</h3>
-                    <p>Structural integrity is the foundation of every project. We strictly control materials and workmanship to ensure lasting durability.</p>
-                    <ul>
-                        <li>Heavy & light structural steel warehouses and factories</li>
-                        <li>RCC foundations, industrial flooring & civil construction</li>
-                        <li>Structural reinforcement & facility upgrades</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Division 2 -->
-            <div class="card">
+            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-whatsapp">
