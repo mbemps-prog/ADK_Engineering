@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru Engineering & Construction | Civil, MEP & Interior Fit-Out</title>
+    <style>
+        /* Ultra-fast Minimalist CSS */
+        :root {
+            --primary: #1e293b;    /* Industrial Dark Slate */
+            --accent: #ea580c;     /* Construction Safety Orange */
+            --whatsapp: #25D366;   /* Official WhatsApp Green */
+            --light: #f8fafc;      /* Light Gray Background */
+            --text: #334155;       /* Body Text Gray */
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #ffffff;
+        }
+        /* Top Speed Slogan Banner */
+        .speed-banner {
+            background-color: var(--accent);
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 15px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        /* Navigation Header */
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-header {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-call-sm {
+            background: rgba(255,255,255,0.15);
+        }
+        .btn-wa-sm {
+            background: var(--whatsapp);
+            color: #0f172a;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.88), rgba(30, 41, 59, 0.88)), 
+                        url('https://unsplash.com') center/cover;
+            color: #ffffff;
+            text-align: center;
+            padding: 85px 20px;
+        }
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #e2e8f0;
+        }
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 13px 28px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            font-size: 1.05rem;
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #0f172a;
+            padding: 13px 28px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            font-size: 1.05rem;
+        }
+        /* Common Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 45px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            margin: 12px auto 0;
+        }
+        /* Three Core Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+        .card ul {
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+        .card li {
+            margin-bottom: 8px;
+        }
+        /* Core Advantage Section (Grassroots Leadership & Handpicked Team) */
+        .about-section {
+            background-color: var(--light);
+        }
+        .about-box {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .about-box h3 {
+            color: var(--primary);
+            font-size: 1.45rem;
+            margin-bottom: 18px;
+        }
+        .about-box p {
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+        /* Footer & Contact Info */
+        footer {
+            background-color: var(--primary);
+            color: #cbd5e1;
+            padding: 45px 20px 30px;
+            text-align: center;
+        }
+        .footer-info {
+            max-width: 900px;
+            margin: 0 auto 25px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .footer-item strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+        .footer-item a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+        .footer-item a.wa-link {
+            color: var(--whatsapp);
+        }
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        /* Floating WhatsApp Button (Bottom Right) */
+        .float-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background-color: var(--whatsapp);
+            color: #0f172a;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Prominent Top Speed Banner -->
+    <div class="speed-banner">
+        ⚡ Our Service Efficiency Is Just Like Our Website Speed — Instant Response, Zero Delay!
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo">BENGALURU CONSTRUCTION</div>
+        <div class="header-actions">
+            <a href="tel:+919946471616" class="btn-header btn-call-sm">📞 Call: 9946471616</a>
+            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-header btn-wa-sm">💬 WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Hands-On Construction Experts in Bengaluru</h1>
+        <p>From heavy steel structures and civil works to MEP installations and interior fit-outs, we deliver high-standard projects backed by real frontline experience.</p>
+        <div class="hero-btns">
+            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-whatsapp">💬 Chat on WhatsApp</a>
+            <a href="tel:+919946471616" class="btn-primary">📞 Call Now: 9946471616</a>
+        </div>
+    </section>
+
+    <!-- Three Core Business Divisions -->
+    <section class="container">
+        <h2 class="section-title">Our Core Services</h2>
+        <div class="services-grid">
+            
+            <!-- Division 1 -->
+            <div class="card">
+                <img src="https://unsplash.com" alt="Building Construction Steel Structure and Civil Works" loading="lazy">
+                <div class="card-content">
+                    <h3>1. Building Construction (Steel & Civil)</h3>
+                    <p>Structural integrity is the foundation of every project. We strictly control materials and workmanship to ensure lasting durability.</p>
+                    <ul>
+                        <li>Heavy & light structural steel warehouses and factories</li>
+                        <li>RCC foundations, industrial flooring & civil construction</li>
+                        <li>Structural reinforcement & facility upgrades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Division 2 -->
+            <div class="card">
