@@ -1,235 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADK Engineering | Civil, MEP & Interior Fit-Out in Bengaluru</title>
-    <style>
-        :root {
-            --primary: #1e293b;
-            --accent: #ea580c;
-            --whatsapp: #25D366;
-            --light: #f8fafc;
-            --text: #334155;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background-color: #ffffff;
-        }
-        .icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-        .speed-banner {
-            background-color: var(--accent);
-            color: #ffffff;
-            text-align: center;
-            padding: 12px 15px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-        header {
-            background-color: var(--primary);
-            color: #ffffff;
-            padding: 18px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.5px; }
-        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-header {
-            color: #ffffff;
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .btn-call-sm { background: rgba(255,255,255,0.15); }
-        .btn-wa-sm { background: var(--whatsapp); color: #0f172a; }
-        .hero {
-            background-color: #273449;
-            color: #ffffff;
-            text-align: center;
-            padding: 85px 20px;
-        }
-        .hero h1 { font-size: 2.3rem; margin-bottom: 15px; line-height: 1.2; }
-        .hero p { font-size: 1.15rem; max-width: 720px; margin: 0 auto 30px; color: #e2e8f0; }
-        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn-primary, .btn-whatsapp {
-            padding: 13px 28px;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 5px;
-            font-size: 1.05rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-primary { background-color: var(--accent); color: #ffffff; }
-        .btn-whatsapp { background-color: var(--whatsapp); color: #0f172a; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 65px 20px; }
-        .section-title {
-            text-align: center;
-            font-size: 1.9rem;
-            color: var(--primary);
-            margin-bottom: 45px;
-        }
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 4px;
-            background: var(--accent);
-            margin: 12px auto 0;
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .card {
-            background: var(--light);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-top: 4px solid var(--primary);
-        }
-        .card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            display: block;
-            background-color: #cbd5e1;
-        }
-        .card-content { padding: 25px; }
-        .card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.25rem; }
-        .card ul { padding-left: 20px; margin-top: 12px; }
-        .card li { margin-bottom: 8px; }
-        .about-section { background-color: var(--light); }
-        .about-box {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            border-left: 6px solid var(--accent);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-        .about-box h3 { color: var(--primary); font-size: 1.45rem; margin-bottom: 18px; }
-        .about-box p { margin-bottom: 16px; font-size: 1.05rem; }
-        footer {
-            background-color: var(--primary);
-            color: #cbd5e1;
-            padding: 45px 20px 30px;
-            text-align: center;
-        }
-        .footer-info {
-            max-width: 950px;
-            margin: 0 auto 25px;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-        .footer-item strong { color: #ffffff; display: block; margin-bottom: 6px; font-size: 1.05rem; }
-        .footer-item a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
-        .footer-item a.wa-link { color: var(--whatsapp); }
-        .copyright { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; }
-        .float-wa {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            background-color: var(--whatsapp);
-            color: #0f172a;
-            padding: 12px 20px;
-            border-radius: 50px;
-            font-weight: 800;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADK Engineering | Civil, MEP &amp; Interior Fit-Out in Bengaluru</title>
+<style>
+:root{--primary:#1e293b;--accent:#ea580c;--wa:#25D366;--light:#f8fafc;--text:#334155}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:var(--text);background:#fff}
+.banner{background:var(--accent);color:#fff;text-align:center;padding:12px 15px;font-weight:700;font-size:1.05rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+header{background:var(--primary);color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:.5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-sm{color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px;font-weight:600;font-size:.95rem}
+.call-sm{background:rgba(255,255,255,.15)}
+.wa-sm{background:var(--wa);color:#0f172a}
+.hero{background:#273449;color:#fff;text-align:center;padding:80px 20px}
+.hero h1{font-size:2.2rem;margin-bottom:15px;line-height:1.2}
+.hero p{font-size:1.15rem;max-width:720px;margin:0 auto 30px;color:#e2e8f0}
+.hero-btns{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.btn-lg{padding:13px 28px;text-decoration:none;font-weight:700;border-radius:5px;font-size:1.05rem}
+.btn-orange{background:var(--accent);color:#fff}
+.btn-green{background:var(--wa);color:#0f172a}
+.container{max-width:1100px;margin:0 auto;padding:60px 20px}
+.title{text-align:center;font-size:1.9rem;color:var(--primary);margin-bottom:40px}
+.title::after{content:'';display:block;width:50px;height:4px;background:var(--accent);margin:12px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.card{background:var(--light);border-radius:8px;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,.05);border-top:4px solid var(--primary)}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#cbd5e1}
+.card-body{padding:25px}
+.card h3{color:var(--primary);margin-bottom:12px;font-size:1.25rem}
+.card ul{padding-left:20px;margin-top:12px}
+.card li{margin-bottom:8px}
+.about{background:var(--light)}
+.box{background:#fff;padding:40px;border-radius:8px;border-left:6px solid var(--accent);box-shadow:0 4px 10px rgba(0,0,0,.05)}
+.box h3{color:var(--primary);font-size:1.45rem;margin-bottom:18px}
+.box p{margin-bottom:16px;font-size:1.05rem}
+footer{background:var(--primary);color:#cbd5e1;padding:45px 20px 30px;text-align:center}
+.f-info{max-width:950px;margin:0 auto 25px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:25px}
+.f-item strong{color:#fff;display:block;margin-bottom:6px;font-size:1.05rem}
+.f-item a{color:var(--accent);text-decoration:none;font-weight:700;font-size:1.05rem}
+.f-item a.wa-txt{color:var(--wa)}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:.9rem}
+.float-wa{position:fixed;bottom:22px;right:22px;background:var(--wa);color:#0f172a;padding:12px 20px;border-radius:50px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:999}
+</style>
 </head>
 <body>
-
-    <div class="speed-banner">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L3 14h7v8l10-12h-7z"/></svg>
-        <span>Our Service Efficiency Is Just Like Our Website Speed — Instant Response, Zero Delay!</span>
+<div class="banner">Our Service Efficiency Is Just Like Our Website Speed — Instant Response, Zero Delay!</div>
+<header>
+  <div class="logo">ADK ENGINEERING</div>
+  <div class="actions">
+    <a href="tel:+919946471616" class="btn-sm call-sm">Call: +91 9946471616</a>
+    <a href="https://whatsapp.com" target="_blank" rel="noopener" class="btn-sm wa-sm">WhatsApp</a>
+  </div>
+</header>
+<section class="hero">
+  <h1>Hands-On Construction Experts in Bengaluru</h1>
+  <p>From heavy steel structures and civil works to MEP installations and interior fit-outs, we deliver high-standard projects backed by real frontline experience.</p>
+  <div class="hero-btns">
+    <a href="https://whatsapp.com" target="_blank" rel="noopener" class="btn-lg btn-green">Chat on WhatsApp</a>
+    <a href="tel:+919946471616" class="btn-lg btn-orange">Call Now: 9946471616</a>
+  </div>
+</section>
+<section class="container">
+  <h2 class="title">Our Core Services</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="Steel_Civil.jpg" alt="Building Construction Steel and Civil" loading="lazy">
+      <div class="card-body">
+        <h3>1. Building Construction (Steel &amp; Civil)</h3>
+        <p>Structural integrity is the foundation of every project. We strictly control materials and workmanship to ensure lasting durability.</p>
+        <ul>
+          <li>Heavy &amp; light structural steel warehouses and factories</li>
+          <li>RCC foundations, industrial flooring &amp; civil construction</li>
+          <li>Structural reinforcement &amp; facility upgrades</li>
+        </ul>
+      </div>
     </div>
-
-    <header>
-        <div class="logo">ADK ENGINEERING</div>
-        <div class="header-actions">
-            <a href="tel:+919946471616" class="btn-header btn-call-sm">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg>
-                Call: 9946471616
-            </a>
-            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-header btn-wa-sm">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-                WhatsApp
-            </a>
-        </div>
-    </header>
-
-    <section class="hero">
-        <h1>Hands-On Construction Experts in Bengaluru</h1>
-        <p>From heavy steel structures and civil works to MEP installations and interior fit-outs, we deliver high-standard projects backed by real frontline experience.</p>
-        <div class="hero-btns">
-            <a href="https://wa.me." target="_blank" rel="noopener" class="btn-whatsapp">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-                Chat on WhatsApp
-            </a>
-            <a href="tel:+919946471616" class="btn-primary">
-                <svg class="icon" viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg>
-                Call Now: 9946471616
-            </a>
-        </div>
-    </section>
-
-    <section class="container">
-        <h2 class="section-title">Our Core Services</h2>
-        <div class="services-grid">
-            <div class="card">
-                <img src="Steel_Civil.jpg" alt="Building Construction Steel Structure and Civil Works" loading="lazy">
-                <div class="card-content">
-                    <h3>1. Building Construction (Steel & Civil)</h3>
-                    <p>Structural integrity is the foundation of every project. We strictly control materials and workmanship to ensure lasting durability.</p>
-                    <ul>
-                        <li>Heavy & light structural steel warehouses and factories</li>
-                        <li>RCC foundations, industrial flooring & civil construction</li>
-                        <li>Structural reinforcement & facility upgrades</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="MEP.jpg" alt="MEP Mechanical Electrical Plumbing Installation" loading="lazy">
-                <div class="card-content">
-                    <h3>2. MEP Installation</h3>
-                    <p>Standardized wiring and precision commissioning to keep your industrial and commercial operations running smoothly.</p>
-                    <ul>
-                        <li>Industrial & commercial power distribution, HT/LT cabling</li>
-                        <li>Plumbing networks & fire-fighting system installation</li>
-                        <li>HVAC ventilation & machinery utility hookups</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="card">
+    <div class="card">
+      <img src="MEP.jpg" alt="MEP Installation" loading="lazy">
+      <div class="card-body">
+        <h3>2. MEP Installation</h3>
+        <p>Standardized wiring and precision commissioning to keep your industrial and commercial operations running smoothly.</p>
+        <ul>
+          <li>Industrial &amp; commercial power distribution, HT/LT cabling</li>
+          <li>Plumbing networks &amp; fire-fighting system installation</li>
+          <li>HVAC ventilation &amp; machinery utility hookups</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <img src="interior.jpg" alt="Interior Fit-Out" loading="lazy">
+      <div class="card-body">
+        <h3>3. Interior Fit-Out</h3>
+        <p>Combining functional efficiency with clean aesthetics. Sharp detailing and strict finishing standards for modern workspaces.</p>
+        <ul>
+          <li>Corporate offices, showrooms &amp; commercial interiors</li>
+          <li>Partitions, false ceilings, flooring &amp; wall finishes</li>
+          <li>Eco-friendly materials &amp; fast-track handover</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="about">
+  <div class="container">
+    <h2 class="title">Why Choose ADK Engineering?</h2>
+    <div class="box">
+      <h3>Led From the Ground Up — We Know Every Detail</h3>
+      <p><strong>Grassroots Leadership, Zero Guesswork:</strong> Our leader started out as a frontline construction worker, personally handling countless jobs on site. Because he understands every weld, every conduit, and every construction detail firsthand, we anticipate site challenges early and eliminate shortcuts or costly rework.</p>
+      <p><strong>Handpicked Skilled Workforce:</strong> Great projects rely on true craftsmen. Every technician and worker on our team is personally vetted and handpicked by our leader to guarantee rock-solid skills and reliable work ethic.</p>
+      <p><strong>Execution at Website Speed:</strong> No bureaucratic delays or passing the buck. On-site issues are resolved on the spot. Our service efficiency matches the speed of this webpage—direct, fast, and dependable.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="f-info">
+    <div class="f-item"><strong>Location</strong><span>Bengaluru, Karnataka, India</span></div>
+    <div class="f-item"><strong>Website</strong><a href="https://github.io">mbemps-prog.github.io/ADK_Engineering</a></div>
+    <div class="f-item"><strong>Direct Phone</strong><a href="tel:+919946471616">+91 9946471616</a></div>
+    <div class="f-item"><strong>WhatsApp Direct</strong><a href="https://whatsapp.com" target="_blank" rel="noopener" class="wa-txt">Chat on WhatsApp</a></div>
+  </div>
+  <div class="copy">&copy; 2026 ADK Engineering. All Rights Reserved.</div>
+</footer>
+<a href="https://whatsapp.com" target="_blank" rel="noopener" class="float-wa">WhatsApp Us</a>
+</body>
+</html>
